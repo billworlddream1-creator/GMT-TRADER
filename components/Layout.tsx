@@ -20,7 +20,7 @@ export const Layout: React.FC<LayoutProps> = ({
   children 
 }) => {
   const [time, setTime] = useState(new Date());
-  const tabs: AppTab[] = ['Home', 'Market Prices', 'My Portfolio', 'Wallet', 'AI Assistant'];
+  const tabs: AppTab[] = ['Home', 'Market Prices', 'My Portfolio', 'Wallet', 'AI Assistant', 'Admin'];
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
@@ -33,13 +33,11 @@ export const Layout: React.FC<LayoutProps> = ({
 
   return (
     <div className="flex h-screen overflow-hidden bg-[var(--terminal-bg)] flex-col">
-      {/* Dynamic Background Glow */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-[50%] h-[50%] bg-[var(--primary-glow)] blur-[120px] opacity-20"></div>
         <div className="absolute bottom-0 right-1/4 w-[50%] h-[50%] bg-[var(--primary-glow)] blur-[120px] opacity-10"></div>
       </div>
 
-      {/* Institutional Top Navigation */}
       <header className="h-20 border-b border-zinc-800/60 bg-[#0a0b0d]/90 backdrop-blur-xl flex items-center justify-between px-10 z-50 flex-shrink-0 relative">
         <div className="flex items-center gap-10">
           <div className="flex items-center gap-4 group cursor-pointer" onClick={() => setActiveTab('Home')}>
@@ -72,6 +70,12 @@ export const Layout: React.FC<LayoutProps> = ({
         </div>
 
         <div className="flex items-center gap-8">
+          {/* Supabase Status Node */}
+          <div className="flex items-center gap-3 px-4 py-2 bg-zinc-900/40 border border-zinc-800 rounded-xl">
+             <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
+             <span className="text-[8px] font-black text-zinc-500 uppercase tracking-widest">Supabase Cloud: Active</span>
+          </div>
+
           <div className="hidden xl:flex flex-col items-end">
              <p className="text-sm font-black text-white mono leading-none tracking-tighter">{formatTime(time)}</p>
              <p className="text-[8px] text-zinc-700 uppercase font-black tracking-widest mt-1.5">Network Sync: 100%</p>
@@ -91,24 +95,28 @@ export const Layout: React.FC<LayoutProps> = ({
             </span>
           </button>
 
-          <div className="flex items-center gap-4 p-2 pl-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/50 backdrop-blur-md">
+          <div 
+            onClick={() => setActiveTab('My Portfolio')}
+            className="flex items-center gap-4 p-2 pl-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/50 backdrop-blur-md hover:border-primary-color/30 hover:bg-zinc-900/60 transition-all cursor-pointer group"
+          >
              <div className="flex flex-col items-end mr-1">
-                <p className="text-[10px] font-black text-white truncate max-w-[100px] leading-none uppercase">{user?.name}</p>
+                <p className="text-[10px] font-black text-white truncate max-w-[100px] leading-none uppercase group-hover:text-primary-color transition-colors">{user?.name}</p>
                 <span className="text-[7px] font-black text-zinc-600 uppercase mt-1 tracking-tighter">{user?.tier} PRIVILEGE</span>
              </div>
-             <img src={user?.avatar} className="w-8 h-8 rounded-xl bg-zinc-800 border border-zinc-700/50 shadow-inner" alt="me" />
+             <div className="relative">
+                <img src={user?.avatar} className="w-9 h-9 rounded-xl bg-zinc-800 border border-zinc-700/50 shadow-inner group-hover:scale-105 transition-transform" alt="me" />
+                <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-emerald-500 border-2 border-zinc-950 rounded-full"></div>
+             </div>
           </div>
         </div>
       </header>
 
-      {/* Main Content Area */}
       <main className="flex-1 overflow-y-auto p-6 md:p-10 custom-scrollbar relative z-10">
         <div className="max-w-[1800px] mx-auto">
           {children}
         </div>
       </main>
 
-      {/* Global Bottom Status Bar */}
       <footer className="h-8 border-t border-zinc-800/40 bg-black/40 flex items-center justify-between px-10 text-[8px] font-black uppercase tracking-widest text-zinc-600">
         <div className="flex items-center gap-6">
           <span className="flex items-center gap-2">
