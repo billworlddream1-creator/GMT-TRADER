@@ -1,0 +1,8 @@
+{
+  "name": "GMT TRADER",
+  "description": "A high-performance trading dashboard featuring real-time market insights powered by Gemini AI, advanced data visualization, and portfolio management.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone"
+  ]
+}
